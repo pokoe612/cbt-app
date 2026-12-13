@@ -79,6 +79,8 @@ class MainActivity : AppCompatActivity() {
             WindowManager.LayoutParams.FLAG_SECURE,
             WindowManager.LayoutParams.FLAG_SECURE
         )
+        // Layar tidak mati sendiri selama ujian.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         setContentView(R.layout.activity_main)
         addContentView(
@@ -416,7 +418,8 @@ button.secondary { background:#999; }
     // ---------------------------------------------------------------- Lifecycle
 
     private fun hideSystemUI() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        // Sengaja tidak memakai setDecorFitsSystemWindows(false): di Android 11+ itu
+        // membuat adjustResize tidak berfungsi sehingga keyboard menutupi kolom jawaban.
         WindowInsetsControllerCompat(window, window.decorView).apply {
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
