@@ -4,12 +4,12 @@ plugins {
 }
 
 android {
-    namespace = "sch.id.smkdukep.cbt"           // <-- UBAH INI
+    namespace = "sch.id.smkdukep.cbt"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "sch.id.smkdukep.cbt"    // <-- UBAH INI
-        minSdk = 21
+        applicationId = "sch.id.smkdukep.cbt"
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -17,13 +17,17 @@ android {
 
     buildTypes {
         release {
+            // Jika diubah menjadi true, tambahkan aturan keep untuk method
+            // @JavascriptInterface (logout, retry) di proguard-rules.pro.
             isMinifyEnabled = false
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = "17"
     }
