@@ -320,7 +320,18 @@ button.secondary { background:#999; }
         } catch (e: Exception) {
             // Tidak sedang dalam lock task; abaikan.
         }
-        finishAffinity()
+
+        // Beri waktu sistem melepas sematan lebih dulu. Menutup Activity tepat setelah
+        // stopLockTask() bisa diabaikan di sebagian perangkat (app tetap terbuka).
+        mainHandler.postDelayed({
+            finishAndRemoveTask()
+        }, 400)
+
+        // Cadangan: jika Activity belum tertutup setelah itu, matikan prosesnya.
+        // (Dibatalkan otomatis di onDestroy bila Activity sudah tertutup normal.)
+        mainHandler.postDelayed({
+            android.os.Process.killProcess(android.os.Process.myPid())
+        }, 1500)
     }
 
     private fun setupBackHandler() {
