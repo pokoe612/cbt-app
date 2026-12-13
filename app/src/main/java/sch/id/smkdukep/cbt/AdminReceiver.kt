@@ -16,5 +16,4 @@ class AdminReceiver : DeviceAdminReceiver() {
         super.onDisabled(context, intent)
         Toast.makeText(context, "Mode Ujian Dinonaktifkan", Toast.LENGTH_LONG).show()
     }
-
 }
