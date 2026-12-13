@@ -34,13 +34,20 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # Versi Gradle mengikuti wrapper proyek (gradle/wrapper/gradle-wrapper.properties),
-      # sehingga selalu cocok dengan Android Gradle Plugin.
+      # Gradle 8.2 dibutuhkan oleh Android Gradle Plugin 8.2.0.
+      # Jika repo sudah punya wrapper, ./gradlew memakai versi dari wrapper itu.
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      # Repo tanpa folder gradle/ dan file gradlew: buat wrapper otomatis di runner.
+      - name: Generate Gradle wrapper if missing
+        run: |
+          if [ ! -f gradlew ]; then
+            gradle wrapper --gradle-version 8.2
+          fi
+          chmod +x gradlew
 
       # ---------------------------------------------------------------- Debug
       - name: Build debug APK
